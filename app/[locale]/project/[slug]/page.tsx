@@ -88,8 +88,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               {title}
             </h1>
             <p className="mt-5 font-sans text-sm text-muted">
-              {t("hero.clientLabel")} <span className="mx-2 text-accent">•</span>{" "}
-              {t("hero.date")}
+              {project.client ? `${t("hero.clientLabel")} · ${project.client}` : t("hero.clientLabel")}
+              {project.year ? ` · ${project.year}` : ""}
             </p>
           </Reveal>
           <p
@@ -105,6 +105,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 src={project.image}
                 alt={`${title} project preview`}
                 fill
+                priority
                 preload
                 sizes="(max-width: 1024px) 82vw, 38vw"
                 className="object-cover transition-transform duration-700 hover:scale-[1.03]"
@@ -128,7 +129,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <SectionTitle>{t("overview.title")}</SectionTitle>
           <Reveal delay={0.08}>
             <p className="mt-5 max-w-3xl font-sans text-body leading-7 text-muted">
-              {t("overview.dynamicDescription", { project: title })}
+              {project.description ?? t("overview.dynamicDescription", { project: title })}
             </p>
           </Reveal>
           <Stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" stagger={0.12}>
