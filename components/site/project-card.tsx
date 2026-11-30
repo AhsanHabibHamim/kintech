@@ -29,9 +29,15 @@ export function ProjectCard({ project, title, category }: ProjectCardProps) {
           <span className="block font-display text-base text-foreground transition-colors group-hover:text-background sm:text-lg">
             {title}
           </span>
-          <span className="block font-sans text-xs text-muted transition-colors group-hover:text-background/75">
-            {category}
-          </span>
+          {project.client ? (
+            <span className="block font-sans text-xs text-muted transition-colors group-hover:text-background/75">
+              {category} · {project.client} · {project.year}
+            </span>
+          ) : (
+            <span className="block font-sans text-xs text-muted transition-colors group-hover:text-background/75">
+              {category}
+            </span>
+          )}
         </span>
         <svg
           aria-hidden="true"
