@@ -1,26 +1,167 @@
 @import "tailwindcss";
+@config "../tailwind.config.ts";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --background: #0a1f1c;
+  --surface: #10302b;
+  --border: #1c4a42;
+  --foreground: #f2f6f4;
+  --muted: #9db5af;
+  --accent: #c6ff3d;
+  --accent-hover: #b2eb2a;
+  --radius-card-value: 1.5rem;
+  --radius-pill-value: 9999px;
+  --font-display-current: var(--font-comfortaa);
+  --font-body-current: var(--font-poppins);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --font-sans: var(--font-body-current);
+  --font-display: var(--font-display-current);
+  --font-process: var(--font-plus-jakarta);
+  --font-testimonial: var(--font-nunito);
+  --radius-card: var(--radius-card-value);
+  --radius-pill: var(--radius-pill-value);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  min-width: 320px;
+  background: var(--background);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: clip;
+  background:
+    radial-gradient(circle at 82% -10%, rgb(198 255 61 / 6%), transparent 28rem),
+    radial-gradient(circle at -8% 42%, rgb(28 74 66 / 22%), transparent 34rem),
+    var(--background);
+  background-attachment: fixed;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body-current), sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  isolation: isolate;
+}
+
+* {
+  scrollbar-color: var(--border) var(--background);
+}
+
+.surface-grid {
+  background-color: var(--background);
+  background-image:
+    linear-gradient(rgb(28 74 66 / 18%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(28 74 66 / 18%) 1px, transparent 1px),
+    radial-gradient(circle at 76% 20%, rgb(198 255 61 / 8%), transparent 25rem);
+  background-size: 54px 54px, 54px 54px, auto;
+}
+
+.interactive-shine {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.interactive-shine::before {
+  position: absolute;
+  z-index: 20;
+  inset: -80% auto -80% -45%;
+  width: 28%;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(242 246 244 / 24%), transparent);
+  opacity: 0;
+  transform: translateX(-140%) rotate(14deg);
+  transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease;
+}
+
+.interactive-shine:hover::before,
+.interactive-shine:focus-visible::before,
+.interactive-shine:focus-within::before {
+  opacity: 1;
+  transform: translateX(650%) rotate(14deg);
+}
+
+.motion-dots {
+  animation: dot-float 4.2s ease-in-out infinite;
+}
+
+.motion-drift {
+  animation: ambient-drift 9s ease-in-out infinite;
+}
+
+@keyframes dot-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(5deg);
+  }
+}
+
+@keyframes ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1.5%, -1%, 0) scale(1.025);
+  }
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+summary,
+select {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+dialog::backdrop {
+  background: rgb(10 31 28 / 82%);
+  backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
