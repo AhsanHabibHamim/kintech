@@ -92,9 +92,6 @@ export const projectItems = [
 export type ProjectItem = (typeof projectItems)[number];
 export type ProjectId = ProjectItem["id"];
 
-export type ProjectItem = (typeof projectItems)[number];
-export type ProjectId = ProjectItem["id"];
-
 export const homeProjectIds: ProjectId[] = [
   "nova-architecture",
   "flowly-workspace",
