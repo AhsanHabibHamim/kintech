@@ -19,6 +19,7 @@ import {
   teamMembers,
   type ProjectId,
 } from "@/lib/site-data";
+import { ICONS, ILLUSTRATIONS } from "@/lib/constants";
 
 type SectionTitleProps = {
   children: ReactNode;
@@ -33,7 +34,7 @@ export function SectionTitle({ children, className = "" }: SectionTitleProps) {
       >
         <span>{children}</span>
         <Image
-          src="/assets/icons/decor-dot-grid-3x3.svg"
+          src={ICONS.dotGrid}
           alt=""
           width={28}
           height={23}
@@ -68,14 +69,14 @@ export function InteriorHero({
           {ghost}
         </p>
         <Image
-          src="/assets/icons/decor-dot-grid-3x3.svg"
+          src={ICONS.dotGrid}
           alt=""
           width={40}
           height={32}
           className="motion-dots absolute left-[8%] top-3 rotate-[-18deg]"
         />
         <Image
-          src="/assets/icons/decor-dot-grid-3x3.svg"
+          src={ICONS.dotGrid}
           alt=""
           width={40}
           height={32}
@@ -105,7 +106,7 @@ export async function StatsStrip({ className = "" }: { className?: string }) {
               <div className="group flex items-center gap-4">
                 {index === 0 || index === stats.length - 1 ? (
                   <Image
-                    src="/assets/icons/decor-dot-grid-3x3.svg"
+                    src={ICONS.dotGrid}
                     alt=""
                     width={32}
                     height={26}
@@ -174,7 +175,7 @@ export async function JourneySection({
 
         <Stagger className="relative mt-16 lg:min-h-[21rem]" stagger={0.14}>
           <Image
-            src="/assets/icons/decor-journey-connectors.svg"
+            src={ICONS.journeyConnectors}
             alt=""
             width={829}
             height={334}
@@ -223,7 +224,7 @@ export async function AchievementsSection() {
             <div className="mt-12 flex flex-wrap items-center gap-x-6 font-display text-[clamp(5rem,11vw,9rem)] leading-none text-accent">
               <span>20</span>
               <Image
-                src="/assets/icons/decor-dot-grid-3x3.svg"
+                src={ICONS.dotGrid}
                 alt=""
                 width={56}
                 height={45}
@@ -375,7 +376,7 @@ export async function CtaSection() {
             duration={6.5}
           >
             <Image
-              src="/assets/illustrations/mascot-pose-cta-d3ef0b71.webp"
+              src={ILLUSTRATIONS.cta}
               alt=""
               width={420}
               height={630}
@@ -402,7 +403,7 @@ export async function FounderSection() {
             <MotionGraphic compact className="-bottom-16 -right-16 opacity-60" />
             <div className="interactive-shine group relative aspect-[4/5] overflow-hidden rounded-[2.5rem] border border-accent/35 bg-surface shadow-[0_35px_100px_rgba(0,0,0,0.35)]">
               <Image
-                src="/assets/people/team-alex-rivera.webp"
+                src={teamMembers.find((m) => m.id === "alex")?.image ?? ""}
                 alt={t("imageAlt")}
                 fill
                 sizes="(max-width: 1024px) 90vw, 36vw"

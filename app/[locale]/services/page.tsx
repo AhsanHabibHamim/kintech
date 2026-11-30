@@ -16,6 +16,7 @@ import {
 import { Container } from "@/components/ui/container";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import { ICONS } from "@/lib/constants";
 import { localizedMetadata } from "@/lib/metadata";
 import { serviceProjectIds } from "@/lib/site-data";
 
@@ -72,7 +73,7 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
                 >
                 {index === 1 ? (
                   <Image
-                    src="/assets/icons/decor-service-card-active-bg.svg"
+                    src={ICONS.serviceCardActiveBg}
                     alt=""
                     fill
                     className="-z-0 object-cover opacity-90"
@@ -85,7 +86,7 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
                     } transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110`}
                   >
                     <Image
-                      src="/assets/icons/icon-service-browser.svg"
+                      src={ICONS.serviceBrowser}
                       alt=""
                       width={28}
                       height={28}

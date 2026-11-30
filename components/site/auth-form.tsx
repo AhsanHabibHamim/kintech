@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 
+import { ICONS } from "@/lib/constants";
 import { Link } from "@/i18n/navigation";
 
 type AuthFormProps = {
@@ -141,7 +142,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         className="flex min-h-14 w-full items-center justify-center gap-3 rounded-pill border border-border font-sans text-sm text-muted transition-colors hover:border-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <Image
-          src="/assets/icons/icon-google.png"
+          src={ICONS.google}
           alt=""
           width={24}
           height={24}

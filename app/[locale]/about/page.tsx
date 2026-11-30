@@ -15,6 +15,7 @@ import {
 } from "@/components/site/shared-sections";
 import { Container } from "@/components/ui/container";
 import type { AppLocale } from "@/i18n/routing";
+import { ICONS } from "@/lib/constants";
 import { localizedMetadata } from "@/lib/metadata";
 
 type AboutPageProps = {
@@ -71,7 +72,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
                 <article className="interactive-shine group min-h-80 rounded-card border border-ink/10 bg-background p-7 text-foreground shadow-[0_16px_45px_rgba(6,23,21,0.1)] transition-[border-color,box-shadow] duration-500 hover:border-accent hover:shadow-[0_24px_60px_rgba(6,23,21,0.2)]">
                   <span className="grid size-14 place-items-center rounded-full bg-surface transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
                     <Image
-                      src="/assets/icons/icon-service-browser.svg"
+                      src={ICONS.serviceBrowser}
                       alt=""
                       width={28}
                       height={28}

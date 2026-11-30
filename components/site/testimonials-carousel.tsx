@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { startTransition, useState } from "react";
 
 import { testimonialItems } from "@/lib/site-data";
+import { ICONS } from "@/lib/constants";
 
 export function TestimonialsCarousel() {
   const t = useTranslations("Common.testimonials");
@@ -101,7 +102,7 @@ export function TestimonialsCarousel() {
               {Array.from({ length: 5 }, (_, starIndex) => (
                 <Image
                   key={starIndex}
-                  src="/assets/icons/icon-rating-star.svg"
+                  src={ICONS.ratingStar}
                   alt=""
                   width={20}
                   height={19}

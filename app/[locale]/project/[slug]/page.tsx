@@ -22,6 +22,10 @@ import { Container } from "@/components/ui/container";
 import type { AppLocale } from "@/i18n/routing";
 import { localizedMetadata } from "@/lib/metadata";
 import {
+  ILLUSTRATIONS,
+  TECH_IMAGES,
+} from "@/lib/constants";
+import {
   getProject,
   portfolioProjectIds,
   projectItems,
@@ -113,7 +117,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
             <Float className="absolute -bottom-10 -right-4 w-40 drop-shadow-2xl sm:w-52" distance={8}>
               <Image
-                src="/assets/illustrations/mascot-pose-project-a7b7bca3.webp"
+                src={ILLUSTRATIONS.project}
                 alt=""
                 width={230}
                 height={345}
@@ -201,7 +205,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   {["html", "cpp", "javascript"].map((technology) => (
                     <Image
                       key={technology}
-                      src={`/assets/tech/${technology}.png`}
+                      src={TECH_IMAGES[technology as keyof typeof TECH_IMAGES]}
                       alt={technology}
                       width={48}
                       height={48}

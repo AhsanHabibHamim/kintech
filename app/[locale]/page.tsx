@@ -21,6 +21,10 @@ import {
 import { Container } from "@/components/ui/container";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import {
+  ICONS,
+  ILLUSTRATIONS,
+} from "@/lib/constants";
 import { localizedMetadata } from "@/lib/metadata";
 import { featuredItems, homeProjectIds } from "@/lib/site-data";
 
@@ -50,7 +54,7 @@ export default async function HomePage({ params }: HomePageProps) {
     <main id="main-content">
       <section className="relative isolate overflow-hidden pb-8 pt-12 sm:pb-12 sm:pt-20 lg:min-h-[43rem] lg:pt-24">
         <Image
-          src="/assets/icons/decor-hero-dot-pair.svg"
+          src={ICONS.heroDotPair}
           alt=""
           width={865}
           height={360}
@@ -93,7 +97,7 @@ export default async function HomePage({ params }: HomePageProps) {
               KINTECH
             </p>
             <Image
-              src="/assets/illustrations/mascot-pose-hero-ca798159.webp"
+              src={ILLUSTRATIONS.hero}
               alt={t("hero.imageAlt")}
               fill
               preload
