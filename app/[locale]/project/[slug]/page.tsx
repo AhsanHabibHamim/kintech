@@ -51,8 +51,7 @@ export async function generateMetadata({
   }
 
   const metadata = await getTranslations({ locale, namespace: "Metadata.project" });
-  const projects = await getTranslations({ locale, namespace: "Projects" });
-  const title = projects(`items.${project.id}.title`);
+  const title = project.title;
 
   return localizedMetadata({
     path: `/project/${project.id}`,
@@ -72,12 +71,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   const t = await getTranslations("Project");
   const projects = await getTranslations("Projects");
-  const title = projects(`items.${project.id}.title`);
-  const category = projects(`categories.${project.category}`);
+  const title = project.title;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const category = projects(`categories.${project.category}` as any);
   const overviewStats = ["timeline", "services", "team", "rating"] as const;
   const relatedIds = projectItems
     .map((item) => item.id)
-    .filter((id) => id !== project.id && portfolioProjectIds.includes(id))
+    .filter((id) => id !== project.id && portfolioProjectIds.includes(id as ProjectId))
     .slice(0, 2) as ProjectId[];
 
   return (
@@ -93,7 +93,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </h1>
             <p className="mt-5 font-sans text-sm text-muted">
               {project.client ? `${t("hero.clientLabel")} · ${project.client}` : t("hero.clientLabel")}
-              {project.year ? ` · ${project.year}` : ""}
+              {project.completedAt ? ` · ${project.completedAt}` : ""}
             </p>
           </Reveal>
           <p
@@ -106,7 +106,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <MotionGraphic compact className="-right-10 -top-4 opacity-70" />
             <div className="interactive-shine absolute inset-8 overflow-hidden rounded-card border border-border bg-surface shadow-card">
               <Image
-                src={project.image}
+                src={project.thumbnail}
                 alt={`${title} project preview`}
                 fill
                 priority
@@ -133,7 +133,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <SectionTitle>{t("overview.title")}</SectionTitle>
           <Reveal delay={0.08}>
             <p className="mt-5 max-w-3xl font-sans text-body leading-7 text-muted">
-              {project.description ?? t("overview.dynamicDescription", { project: title })}
+              {project.shortDescription ?? t("overview.dynamicDescription", { project: title })}
             </p>
           </Reveal>
           <Stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" stagger={0.12}>

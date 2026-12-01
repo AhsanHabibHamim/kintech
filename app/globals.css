@@ -95,6 +95,19 @@ main {
   transform: translateX(650%) rotate(14deg);
 }
 
+.outline-text {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px #234b41;
+}
+
+/* Active text */
+.active-text {
+  color: #142923;
+  -webkit-text-fill-color: #142923;
+  -webkit-text-stroke: 0;
+}
+
 .motion-dots {
   animation: dot-float 4.2s ease-in-out infinite;
 }

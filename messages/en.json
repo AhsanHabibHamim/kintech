@@ -126,20 +126,20 @@
       "title": "People Who Make It Happen",
       "description": "A focused group of strategists, designers, and engineers who stay close to the work from the first workshop through launch.",
       "members": {
-        "sarah": {
-          "name": "Sarah Kim",
+        "khadija": {
+          "name": "Khadija Khatun",
           "role": "UI/UX Designer"
         },
-        "david": {
-          "name": "David Chen",
+        "sohan": {
+          "name": "Sohan Mondal",
           "role": "Web Developer"
         },
-        "maya": {
-          "name": "Maya Patel",
-          "role": "SEO Marketing"
+        "tarek": {
+          "name": "Tarek Torofder",
+          "role": "Video Editor"
         },
-        "alex": {
-          "name": "Alex Rivera",
+        "tanjir": {
+          "name": "Tanjir Hassan",
           "role": "Brand Strategy"
         }
       }

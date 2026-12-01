@@ -10,9 +10,9 @@ import {
   SectionTitle,
   SiteFooter,
   StatsStrip,
-  TeamSection,
   TestimonialsSection,
 } from "@/components/site/shared-sections";
+import { OurTeamMembers } from "@/components/site/our-team-members";
 import { Container } from "@/components/ui/container";
 import type { AppLocale } from "@/i18n/routing";
 import { ICONS } from "@/lib/constants";
@@ -94,7 +94,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
       <JourneySection />
       <StatsStrip className="border-y border-border/40" />
       <TestimonialsSection />
-      <TeamSection />
+      <OurTeamMembers />
       <CtaSection />
       <SiteFooter />
     </main>

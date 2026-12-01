@@ -68,7 +68,7 @@ export default async function LocaleLayout({
       data-scroll-behavior="smooth"
       className={`${comfortaa.variable} ${poppins.variable} ${plusJakartaSans.variable} ${nunitoSans.variable} antialiased`}
     >
-      <body className="overflow-x-hidden">
+      <body className="overflow-x-hidden px-6 sm:px-8 lg:px-12">
         <NextIntlClientProvider messages={messages}>
           <MotionProvider>
             <a

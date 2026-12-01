@@ -108,22 +108,22 @@ export type ProjectId = ProjectData["id"];
 
 export const TEAM_MEMBERS = [
   {
-    id: "sarah",
+    id: "Khadija",
     name: "Sarah Kim",
     role: "UI/UX Designer",
-    image: "/assets/people/team-sarah-kim.webp",
+    image: "/assets/people/khadiza.png",
   },
   {
     id: "david",
-    name: "David Chen",
-    role: "Web Developer",
-    image: "/assets/people/team-david-chen.webp",
+    name: "Sohan",
+    role: "Full Stack Developer",
+    image: "/assets/people/sohan_mondal.png",
   },
   {
-    id: "maya",
-    name: "Maya Patel",
+    id: "tanjir-hassan",
+    name: "Tanjir Hassan",
     role: "SEO Marketing",
-    image: "/assets/people/team-maya-patel.webp",
+    image: "/assets/people/Tanjir_Hassan.jpeg",
   },
   {
     id: "alex",

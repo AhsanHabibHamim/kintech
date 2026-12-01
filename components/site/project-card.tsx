@@ -17,7 +17,7 @@ export function ProjectCard({ project, title, category }: ProjectCardProps) {
       className="interactive-shine group relative block min-h-64 overflow-hidden rounded-card border border-border/70 bg-surface shadow-[0_18px_55px_rgba(0,0,0,0.2)] transition-[border-color,box-shadow] duration-500 hover:border-accent/70 hover:shadow-[0_26px_80px_rgba(0,0,0,0.3)] focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:min-h-72"
     >
       <Image
-        src={project.image}
+        src={project.thumbnail}
         alt=""
         fill
         sizes="(max-width: 768px) 100vw, 50vw"
@@ -31,7 +31,7 @@ export function ProjectCard({ project, title, category }: ProjectCardProps) {
           </span>
           {project.client ? (
             <span className="block font-sans text-xs text-muted transition-colors group-hover:text-background/75">
-              {category} · {project.client} · {project.year}
+              {category} · {project.client} · {project.completedAt}
             </span>
           ) : (
             <span className="block font-sans text-xs text-muted transition-colors group-hover:text-background/75">
