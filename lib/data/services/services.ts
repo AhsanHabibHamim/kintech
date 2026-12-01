@@ -1,0 +1,40 @@
+import type { Service } from "@/lib/types";
+
+export const services: readonly Service[] = [
+  {
+    id: "development",
+    slug: "development",
+    title: "REPLACE_WITH_DEVELOPMENT_TITLE",
+    shortDescription: "REPLACE_WITH_DEVELOPMENT_SHORT_DESCRIPTION",
+    fullDescription: "REPLACE_WITH_DEVELOPMENT_FULL_DESCRIPTION",
+    icon: "/assets/icons/icon-service-browser.svg",
+    features: [],
+    technologies: [],
+    displayOrder: 1,
+    featured: true,
+  },
+  {
+    id: "strategy",
+    slug: "strategy",
+    title: "REPLACE_WITH_STRATEGY_TITLE",
+    shortDescription: "REPLACE_WITH_STRATEGY_SHORT_DESCRIPTION",
+    fullDescription: "REPLACE_WITH_STRATEGY_FULL_DESCRIPTION",
+    icon: "/assets/icons/icon-service-browser.svg",
+    features: [],
+    technologies: [],
+    displayOrder: 2,
+    featured: true,
+  },
+  {
+    id: "growth",
+    slug: "growth",
+    title: "REPLACE_WITH_GROWTH_TITLE",
+    shortDescription: "REPLACE_WITH_GROWTH_SHORT_DESCRIPTION",
+    fullDescription: "REPLACE_WITH_GROWTH_FULL_DESCRIPTION",
+    icon: "/assets/icons/icon-service-browser.svg",
+    features: [],
+    technologies: [],
+    displayOrder: 3,
+    featured: false,
+  },
+];

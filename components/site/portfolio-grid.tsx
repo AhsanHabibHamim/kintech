@@ -68,8 +68,9 @@ export function PortfolioGrid() {
             >
               <ProjectCard
                 project={project}
-                title={projectsT(`items.${project.id}.title`)}
-                category={projectsT(`categories.${project.category}`)}
+                title={project.title}
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                category={projectsT(`categories.${project.category}` as any)}
               />
             </m.div>
           ))}

@@ -13,14 +13,9 @@ import { useEffect, useState } from "react";
 
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { mainNavigation } from "@/lib/site-data";
 
-const navItems = [
-  { key: "home", href: "/" },
-  { key: "services", href: "/services" },
-  { key: "portfolio", href: "/portfolio" },
-  { key: "about", href: "/about" },
-  { key: "contact", href: "/contact" },
-] as const;
+const navItems = mainNavigation;
 
 export function SiteHeader() {
   const t = useTranslations("Nav");
@@ -73,11 +68,11 @@ export function SiteHeader() {
           : "border-border/40 bg-background/80",
       )}
     >
-      <div className="mx-auto flex h-20 max-w-content items-center gap-4 px-5 sm:px-8 xl:px-0">
+      <div className="mx-auto flex h-20 max-w-content items-center justify-between px-5 sm:px-8 xl:px-0">
         <Link
           href="/"
           aria-label={t("homeLabel")}
-          className="mr-auto shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           onClick={() => setMenuOpen(false)}
         >
           <span className="flex items-center gap-2">
@@ -88,7 +83,9 @@ export function SiteHeader() {
               height={40}
               className="size-10"
             />
-            <span className="font-display text-2xl font-bold text-accent">KinTech</span>
+            <span className="font-display text-xl font-bold text-ink tracking-tight">
+              Kintech
+            </span>
           </span>
         </Link>
 
@@ -103,7 +100,7 @@ export function SiteHeader() {
                 isActive(item.href) ? "text-foreground" : "text-muted",
               )}
             >
-              {t(item.key)}
+              {item.label}
               {isActive(item.href) ? (
                 <m.span
                   layoutId="primary-navigation-active"
@@ -117,7 +114,7 @@ export function SiteHeader() {
 
         <Link
           href="/contact"
-          className="ml-2 hidden min-h-11 items-center rounded-pill bg-accent px-6 font-sans text-sm font-medium text-background transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:inline-flex"
+          className="hidden min-h-11 items-center rounded-pill bg-accent px-6 font-sans text-sm font-medium text-background transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:inline-flex"
         >
           {t("getInTouch")}
         </Link>
@@ -160,8 +157,9 @@ export function SiteHeader() {
             animate={{ opacity: 1, y: 0, scaleY: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -10, scaleY: 0.96 }}
             transition={{ duration: reduceMotion ? 0 : 0.28 }}
-            className="absolute inset-x-0 top-full max-h-[calc(100svh-5rem)] origin-top overflow-y-auto border-b border-border bg-background/98 px-5 shadow-card backdrop-blur-xl lg:hidden"
+            className="absolute inset-x-0 top-full max-h-[calc(100svh-5rem)] origin-top overflow-y-auto border-b border-border px-5 shadow-card backdrop-blur-xl lg:hidden"
           >
+            Hello
             <nav aria-label={t("mobileLabel")} className="mx-auto grid max-w-content py-5">
               {navItems.map((item, index) => (
                 <m.div
@@ -179,7 +177,7 @@ export function SiteHeader() {
                       isActive(item.href) ? "text-accent" : "text-foreground",
                     )}
                   >
-                    {t(item.key)}
+                    {item.label}
                   </Link>
                 </m.div>
               ))}

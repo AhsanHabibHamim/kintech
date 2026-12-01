@@ -8,6 +8,7 @@ import {
 } from "@/components/motion/motion-system";
 import { AuthForm } from "@/components/site/auth-form";
 import { Container } from "@/components/ui/container";
+import { ILLUSTRATIONS } from "@/lib/constants";
 
 export async function AuthScreen({ mode }: { mode: "signIn" | "signUp" }) {
   const t = await getTranslations("Auth");
@@ -20,7 +21,7 @@ export async function AuthScreen({ mode }: { mode: "signIn" | "signUp" }) {
             <MotionGraphic className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-70" />
             <Float className="absolute inset-0" distance={10}>
               <Image
-                src="/assets/illustrations/mascot-pose-cta-d3ef0b71.webp"
+                src={ILLUSTRATIONS.cta}
                 alt={t("imageAlt")}
                 fill
                 sizes="38vw"

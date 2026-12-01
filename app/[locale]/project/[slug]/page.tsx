@@ -22,6 +22,10 @@ import { Container } from "@/components/ui/container";
 import type { AppLocale } from "@/i18n/routing";
 import { localizedMetadata } from "@/lib/metadata";
 import {
+  ILLUSTRATIONS,
+  TECH_IMAGES,
+} from "@/lib/constants";
+import {
   getProject,
   portfolioProjectIds,
   projectItems,
@@ -47,8 +51,7 @@ export async function generateMetadata({
   }
 
   const metadata = await getTranslations({ locale, namespace: "Metadata.project" });
-  const projects = await getTranslations({ locale, namespace: "Projects" });
-  const title = projects(`items.${project.id}.title`);
+  const title = project.title;
 
   return localizedMetadata({
     path: `/project/${project.id}`,
@@ -68,12 +71,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   const t = await getTranslations("Project");
   const projects = await getTranslations("Projects");
-  const title = projects(`items.${project.id}.title`);
-  const category = projects(`categories.${project.category}`);
+  const title = project.title;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const category = projects(`categories.${project.category}` as any);
   const overviewStats = ["timeline", "services", "team", "rating"] as const;
   const relatedIds = projectItems
     .map((item) => item.id)
-    .filter((id) => id !== project.id && portfolioProjectIds.includes(id))
+    .filter((id) => id !== project.id && portfolioProjectIds.includes(id as ProjectId))
     .slice(0, 2) as ProjectId[];
 
   return (
@@ -88,8 +92,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               {title}
             </h1>
             <p className="mt-5 font-sans text-sm text-muted">
-              {t("hero.clientLabel")} <span className="mx-2 text-accent">•</span>{" "}
-              {t("hero.date")}
+              {project.client ? `${t("hero.clientLabel")} · ${project.client}` : t("hero.clientLabel")}
+              {project.completedAt ? ` · ${project.completedAt}` : ""}
             </p>
           </Reveal>
           <p
@@ -102,9 +106,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <MotionGraphic compact className="-right-10 -top-4 opacity-70" />
             <div className="interactive-shine absolute inset-8 overflow-hidden rounded-card border border-border bg-surface shadow-card">
               <Image
-                src={project.image}
+                src={project.thumbnail}
                 alt={`${title} project preview`}
                 fill
+                priority
                 preload
                 sizes="(max-width: 1024px) 82vw, 38vw"
                 className="object-cover transition-transform duration-700 hover:scale-[1.03]"
@@ -112,7 +117,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
             <Float className="absolute -bottom-10 -right-4 w-40 drop-shadow-2xl sm:w-52" distance={8}>
               <Image
-                src="/assets/illustrations/mascot-pose-project-a7b7bca3.webp"
+                src={ILLUSTRATIONS.project}
                 alt=""
                 width={230}
                 height={345}
@@ -128,7 +133,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <SectionTitle>{t("overview.title")}</SectionTitle>
           <Reveal delay={0.08}>
             <p className="mt-5 max-w-3xl font-sans text-body leading-7 text-muted">
-              {t("overview.dynamicDescription", { project: title })}
+              {project.shortDescription ?? t("overview.dynamicDescription", { project: title })}
             </p>
           </Reveal>
           <Stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" stagger={0.12}>
@@ -200,7 +205,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   {["html", "cpp", "javascript"].map((technology) => (
                     <Image
                       key={technology}
-                      src={`/assets/tech/${technology}.png`}
+                      src={TECH_IMAGES[technology as keyof typeof TECH_IMAGES]}
                       alt={technology}
                       width={48}
                       height={48}

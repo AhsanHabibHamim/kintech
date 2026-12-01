@@ -1,63 +1,41 @@
-export const projectItems = [
-  {
-    id: "nova-architecture",
-    image: "/assets/projects/project-thumb-01.webp",
-    category: "web",
-  },
-  {
-    id: "flowly-workspace",
-    image: "/assets/projects/project-thumb-02.webp",
-    category: "web",
-  },
-  {
-    id: "social-loop",
-    image: "/assets/projects/project-thumb-03.webp",
-    category: "mobile",
-  },
-  {
-    id: "streamline-live",
-    image: "/assets/projects/project-thumb-04.webp",
-    category: "mobile",
-  },
-  {
-    id: "courtside-collect",
-    image: "/assets/projects/project-thumb-05.webp",
-    category: "web",
-  },
-  {
-    id: "orbit-commerce",
-    image: "/assets/projects/project-thumb-06.webp",
-    category: "web",
-  },
-  {
-    id: "canvas-studio",
-    image: "/assets/projects/project-thumb-07.webp",
-    category: "website",
-  },
-  {
-    id: "aurum-market",
-    image: "/assets/projects/project-thumb-08.webp",
-    category: "web",
-  },
-  {
-    id: "vision-xr",
-    image: "/assets/projects/project-thumb-09.webp",
-    category: "website",
-  },
-  {
-    id: "pulse-mobile",
-    image: "/assets/projects/project-thumb-10.webp",
-    category: "mobile",
-  },
-  {
-    id: "securely",
-    image: "/assets/projects/project-thumb-11.webp",
-    category: "seo",
-  },
-] as const;
+import {
+  projects,
+  featuredProjects as featuredProjectList,
+  teamMembers as teamMembersData,
+  testimonials,
+  projectCategories,
+  companyStats,
+  companyValues,
+  leadership,
+  services,
+  mainNavigation,
+  footerNavigation,
+} from "./data";
+import { HOME_FEATURED_IMAGES } from "./constants";
+import type { Project, ProjectCategory, TeamMember, Testimonial } from "@/lib/types";
 
-export type ProjectItem = (typeof projectItems)[number];
-export type ProjectId = ProjectItem["id"];
+export { companyStats, companyValues, leadership, services, mainNavigation, footerNavigation };
+
+export const projectItems = projects;
+export const teamMembers = teamMembersData;
+export const testimonialItems = testimonials;
+export const portfolioCategories = projectCategories;
+export const featuredProjects = featuredProjectList;
+
+export type FeaturedItem = {
+  id: "product-design" | "brand-experience" | "mobile-products" | "conversion-platforms" | "digital-systems" | "growth-websites";
+  title: string;
+  image: string;
+};
+
+export const featuredItems: readonly FeaturedItem[] = [
+  { id: "product-design", title: "REPLACE_WITH_FEATURED_PRODUCT_DESIGN_TITLE", image: HOME_FEATURED_IMAGES["product-design"] },
+  { id: "brand-experience", title: "REPLACE_WITH_FEATURED_BRAND_EXPERIENCE_TITLE", image: HOME_FEATURED_IMAGES["brand-experience"] },
+  { id: "mobile-products", title: "REPLACE_WITH_FEATURED_MOBILE_PRODUCTS_TITLE", image: HOME_FEATURED_IMAGES["mobile-products"] },
+  { id: "conversion-platforms", title: "REPLACE_WITH_FEATURED_CONVERSION_PLATFORMS_TITLE", image: HOME_FEATURED_IMAGES["conversion-platforms"] },
+  { id: "digital-systems", title: "REPLACE_WITH_FEATURED_DIGITAL_SYSTEMS_TITLE", image: HOME_FEATURED_IMAGES["digital-systems"] },
+  { id: "growth-websites", title: "REPLACE_WITH_FEATURED_GROWTH_WEBSITES_TITLE", image: HOME_FEATURED_IMAGES["growth-websites"] },
+];
 
 export const homeProjectIds: ProjectId[] = [
   "nova-architecture",
@@ -86,74 +64,13 @@ export const portfolioProjectIds: ProjectId[] = [
   "securely",
 ];
 
-export const featuredItems = [
-  {
-    id: "product-design",
-    image: "/assets/projects/home-featured-01.webp",
-  },
-  {
-    id: "brand-experience",
-    image: "/assets/projects/home-featured-02.webp",
-  },
-  {
-    id: "mobile-products",
-    image: "/assets/projects/home-featured-03.webp",
-  },
-  {
-    id: "conversion-platforms",
-    image: "/assets/projects/home-featured-04.webp",
-  },
-  {
-    id: "digital-systems",
-    image: "/assets/projects/home-featured-05.webp",
-  },
-  {
-    id: "growth-websites",
-    image: "/assets/projects/home-featured-06.webp",
-  },
-] as const;
-
-export const teamMembers = [
-  {
-    id: "sarah",
-    image: "/assets/people/team-sarah-kim.webp",
-  },
-  {
-    id: "david",
-    image: "/assets/people/team-david-chen.webp",
-  },
-  {
-    id: "maya",
-    image: "/assets/people/team-maya-patel.webp",
-  },
-  {
-    id: "alex",
-    image: "/assets/people/team-alex-rivera.webp",
-  },
-] as const;
-
-export const testimonialItems = Array.from({ length: 9 }, (_, index) => ({
-  id: `testimonial-${index + 1}`,
-  image: `/assets/people/testimonial-avatar-${String(index + 1).padStart(2, "0")}.webp`,
-}));
-
-export const portfolioCategories = [
-  "all",
-  "web",
-  "mobile",
-  "website",
-  "seo",
-] as const;
-
-export type PortfolioCategory = (typeof portfolioCategories)[number];
-
 export function getProject(id: string) {
-  return projectItems.find((item) => item.id === id);
+  return projects.find((item) => item.id === id);
 }
 
-export function selectProjects(ids: ProjectId[]) {
+export function selectProjects(ids: readonly ProjectId[]) {
   return ids.map((id) => {
-    const project = projectItems.find((item) => item.id === id);
+    const project = projects.find((item) => item.id === id);
 
     if (!project) {
       throw new Error(`Unknown project: ${id}`);
@@ -162,3 +79,27 @@ export function selectProjects(ids: ProjectId[]) {
     return project;
   });
 }
+
+export type ProjectItem = Project;
+export type ProjectId =
+  | "nova-architecture"
+  | "flowly-workspace"
+  | "social-loop"
+  | "streamline-live"
+  | "courtside-collect"
+  | "orbit-commerce"
+  | "canvas-studio"
+  | "aurum-market"
+  | "vision-xr"
+  | "pulse-mobile"
+  | "securely";
+export type TestimonialItem = Testimonial;
+export type TeamMemberItem = TeamMember;
+export type PortfolioCategory = ProjectCategory;
+export type { CompanyInfo } from "@/lib/types";
+export type { CompanyStat } from "@/lib/types";
+export type { TeamMember } from "@/lib/types";
+export type { Project } from "@/lib/types";
+export type { Service } from "@/lib/types";
+export type { Testimonial } from "@/lib/types";
+export type { NavigationItem } from "@/lib/types";

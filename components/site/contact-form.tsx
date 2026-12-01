@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 export function ContactForm() {
   const t = useTranslations("Contact.form");
   const [status, setStatus] = useState("");
+  const recipientEmail = "hello@kintech.agency";
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -23,7 +24,7 @@ export function ContactForm() {
     );
 
     setStatus(t("openingEmail"));
-    window.location.href = `mailto:hello@kintech.agency?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
   }
 
   return (

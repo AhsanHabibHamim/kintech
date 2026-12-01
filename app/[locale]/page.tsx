@@ -15,12 +15,16 @@ import {
   SectionTitle,
   SiteFooter,
   StatsStrip,
-  TeamSection,
   TestimonialsSection,
 } from "@/components/site/shared-sections";
+import { OurTeamMembers } from "@/components/site/our-team-members";
 import { Container } from "@/components/ui/container";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import {
+  ICONS,
+  ILLUSTRATIONS,
+} from "@/lib/constants";
 import { localizedMetadata } from "@/lib/metadata";
 import { featuredItems, homeProjectIds } from "@/lib/site-data";
 
@@ -50,7 +54,7 @@ export default async function HomePage({ params }: HomePageProps) {
     <main id="main-content">
       <section className="relative isolate overflow-hidden pb-8 pt-12 sm:pb-12 sm:pt-20 lg:min-h-[43rem] lg:pt-24">
         <Image
-          src="/assets/icons/decor-hero-dot-pair.svg"
+          src={ICONS.heroDotPair}
           alt=""
           width={865}
           height={360}
@@ -85,7 +89,7 @@ export default async function HomePage({ params }: HomePageProps) {
             </div>
           </div>
 
-          <div className="relative min-h-[28rem] lg:min-h-[38rem] xl:min-h-[40rem]">
+          <div className="relative min-h-112 lg:min-h-152 xl:min-h-160">
             <p
               aria-hidden="true"
               className="absolute left-1/2 top-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-display text-[clamp(8rem,21vw,18rem)] leading-none text-transparent [-webkit-text-stroke:1px_#1c4a42]"
@@ -93,7 +97,7 @@ export default async function HomePage({ params }: HomePageProps) {
               KINTECH
             </p>
             <Image
-              src="/assets/illustrations/mascot-pose-hero-ca798159.webp"
+              src={ILLUSTRATIONS.hero}
               alt={t("hero.imageAlt")}
               fill
               preload
@@ -151,7 +155,7 @@ export default async function HomePage({ params }: HomePageProps) {
                 <HoverLift>
                   <Link
                     href="/services"
-                    aria-label={`${t(`featured.items.${item.id}.title`)}: ${t("featured.showAll")}`}
+                    aria-label={`${item.title}: ${t("featured.showAll")}`}
                     className="interactive-shine group block overflow-hidden rounded-card border border-border bg-surface transition-colors hover:border-accent focus-visible:border-accent"
                   >
                     <div className="relative aspect-[1.35] overflow-hidden">
@@ -165,7 +169,7 @@ export default async function HomePage({ params }: HomePageProps) {
                     </div>
                     <div className="relative min-h-44 p-6">
                       <h3 className="font-display text-xl text-foreground">
-                        {t(`featured.items.${item.id}.title`)}
+                        {item.title}
                       </h3>
                       <p className="mt-3 max-w-xs font-sans text-sm leading-6 text-muted">
                         {t(`featured.items.${item.id}.description`)}
@@ -188,7 +192,7 @@ export default async function HomePage({ params }: HomePageProps) {
 
       <JourneySection />
       <AchievementsSection />
-      <TeamSection />
+      <OurTeamMembers />
       <TestimonialsSection />
       <CtaSection />
       <SiteFooter />

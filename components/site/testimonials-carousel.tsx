@@ -6,21 +6,16 @@ import { useTranslations } from "next-intl";
 import { startTransition, useState } from "react";
 
 import { testimonialItems } from "@/lib/site-data";
+import { ICONS } from "@/lib/constants";
 
 export function TestimonialsCarousel() {
   const t = useTranslations("Common.testimonials");
-  const copy = (["0", "1", "2", "3", "4", "5", "6", "7", "8"] as const).map(
-    (key) => ({
-      name: t(`items.${key}.name`),
-      role: t(`items.${key}.role`),
-      quote: t(`items.${key}.quote`),
-    }),
-  );
+  const testimonials = testimonialItems;
   const [activeIndex, setActiveIndex] = useState(4);
   const reduceMotion = useReducedMotion();
   const visibleIndexes = [
     activeIndex,
-    (activeIndex + 1) % testimonialItems.length,
+    (activeIndex + 1) % testimonials.length,
   ];
 
   function select(index: number) {
@@ -29,24 +24,22 @@ export function TestimonialsCarousel() {
 
   function move(direction: -1 | 1) {
     select(
-      (activeIndex + direction + testimonialItems.length) %
-        testimonialItems.length,
+      (activeIndex + direction + testimonials.length) %
+        testimonials.length,
     );
   }
 
   return (
     <div className="mt-10">
       <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-        {testimonialItems.map((item, index) => {
+        {testimonials.map((item, index) => {
           const selected = index === activeIndex;
-          const testimonial = copy[index];
-          const name = testimonial?.name ?? "";
 
           return (
             <m.button
               key={item.id}
               type="button"
-              aria-label={t("select", { name })}
+              aria-label={t("select", { name: item.clientName })}
               aria-pressed={selected}
               onClick={() => select(index)}
               animate={{ scale: selected && !reduceMotion ? 1.16 : 1, opacity: selected ? 1 : 0.62 }}
@@ -55,7 +48,7 @@ export function TestimonialsCarousel() {
               className="grid size-12 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               <Image
-                src={item.image}
+                src={item.clientAvatar}
                 alt=""
                 width={48}
                 height={48}
@@ -77,7 +70,7 @@ export function TestimonialsCarousel() {
         <AnimatePresence mode="popLayout" initial={false}>
           {visibleIndexes.map((index, position) => (
           <m.article
-            key={testimonialItems[index]?.id}
+            key={testimonials[index]?.id}
             layout
             initial={reduceMotion ? false : { opacity: 0, x: position === 0 ? -24 : 24, y: 8 }}
             animate={{ opacity: 1, x: 0, y: 0 }}
@@ -89,10 +82,10 @@ export function TestimonialsCarousel() {
             <div className="flex items-start justify-between gap-5">
               <div>
                 <h3 className="font-display text-xl text-foreground">
-                  {copy[index]?.name}
+                  {testimonials[index]?.clientName}
                 </h3>
                 <p className="mt-1 font-sans text-xs text-muted">
-                  {copy[index]?.role}
+                  {testimonials[index]?.clientDesignation}
                 </p>
               </div>
               <span className="font-sans text-xs text-muted">{t("recent")}</span>
@@ -101,7 +94,7 @@ export function TestimonialsCarousel() {
               {Array.from({ length: 5 }, (_, starIndex) => (
                 <Image
                   key={starIndex}
-                  src="/assets/icons/icon-rating-star.svg"
+                  src={ICONS.ratingStar}
                   alt=""
                   width={20}
                   height={19}
@@ -111,7 +104,7 @@ export function TestimonialsCarousel() {
               <span className="ml-2 font-sans text-sm text-muted">5.0</span>
             </div>
             <p className="mt-6 font-sans text-body leading-7 text-muted">
-              {copy[index]?.quote}
+              {testimonials[index]?.testimonialText}
             </p>
           </m.article>
           ))}

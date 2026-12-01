@@ -17,8 +17,11 @@ import { Link } from "@/i18n/navigation";
 import {
   selectProjects,
   teamMembers,
+  leadership,
   type ProjectId,
 } from "@/lib/site-data";
+import { companyStats } from "@/lib/site-data";
+import { ICONS, ILLUSTRATIONS } from "@/lib/constants";
 
 type SectionTitleProps = {
   children: ReactNode;
@@ -33,7 +36,7 @@ export function SectionTitle({ children, className = "" }: SectionTitleProps) {
       >
         <span>{children}</span>
         <Image
-          src="/assets/icons/decor-dot-grid-3x3.svg"
+          src={ICONS.dotGrid}
           alt=""
           width={28}
           height={23}
@@ -68,14 +71,14 @@ export function InteriorHero({
           {ghost}
         </p>
         <Image
-          src="/assets/icons/decor-dot-grid-3x3.svg"
+          src={ICONS.dotGrid}
           alt=""
           width={40}
           height={32}
           className="motion-dots absolute left-[8%] top-3 rotate-[-18deg]"
         />
         <Image
-          src="/assets/icons/decor-dot-grid-3x3.svg"
+          src={ICONS.dotGrid}
           alt=""
           width={40}
           height={32}
@@ -93,36 +96,45 @@ export function InteriorHero({
 }
 
 export async function StatsStrip({ className = "" }: { className?: string }) {
-  const t = await getTranslations("Common.stats");
-  const stats = ["projects", "satisfaction", "experience", "support"] as const;
+  const stats = companyStats;
 
   return (
-    <section aria-label={t("label")} className={`py-14 sm:py-20 ${className}`}>
+      <section aria-label="KinTech at a glance" className={`relative px-6 sm:px-8 lg:px-20 py-14 sm:py-20 ${className}`}>
+      <Image
+        src={ICONS.dotGrid}
+        alt=""
+        width={28}
+        height={23}
+        className="absolute left-0 top-1/2 -translate-y-1/2 z-10 lg:left-[4rem] lg:top-1/2 lg:-translate-y-1/2"
+      />
+      
       <Container>
-        <Stagger className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10" stagger={0.12}>
-          {stats.map((item, index) => (
-            <StaggerItem key={item}>
-              <div className="group flex items-center gap-4">
-                {index === 0 || index === stats.length - 1 ? (
-                  <Image
-                    src="/assets/icons/decor-dot-grid-3x3.svg"
-                    alt=""
-                    width={32}
-                    height={26}
-                    className="motion-dots hidden w-7 shrink-0 xl:block"
-                  />
-                ) : null}
+        <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10 stagger={0.12}">
+          {[...stats].sort((a, b) => a.displayOrder - b.displayOrder).map((item) => (
+            <StaggerItem key={item.id}>
+              <div className="group flex items-center gap-6">
                 <strong className="font-display text-h2 text-foreground transition-colors group-hover:text-accent">
-                  {t(`${item}.value`)}
+                  {item.value}
                 </strong>
                 <span className="font-sans text-sm leading-5 text-muted">
-                  {t(`${item}.label`)}
+                  {item.label.split("\n").map((part, i) => (
+                    <span key={i} className="block">
+                      {part}
+                    </span>
+                  ))}
                 </span>
               </div>
             </StaggerItem>
           ))}
         </Stagger>
       </Container>
+      <Image
+        src={ICONS.dotGrid}
+        alt=""
+        width={28}
+        height={23}
+        className="absolute right-6 top-1/2 -translate-y-1/2 z-10 lg:right-[4rem] lg:top-1/2 lg:-translate-y-1/2"
+      />
     </section>
   );
 }
@@ -130,7 +142,7 @@ export async function StatsStrip({ className = "" }: { className?: string }) {
 export async function ProjectGrid({
   ids,
 }: {
-  ids: ProjectId[];
+  ids: readonly ProjectId[];
 }) {
   const t = await getTranslations("Projects");
   const projects = selectProjects(ids);
@@ -142,8 +154,9 @@ export async function ProjectGrid({
           <HoverLift>
             <ProjectCard
               project={project}
-              title={t(`items.${project.id}.title`)}
-              category={t(`categories.${project.category}`)}
+              title={project.title}
+              // eslint-disable-next-line @typescript-eslint/no-explicit-any
+              category={t(`categories.${project.category}` as any)}
             />
           </HoverLift>
         </StaggerItem>
@@ -172,9 +185,9 @@ export async function JourneySection({
           </p>
         </Reveal>
 
-        <Stagger className="relative mt-16 lg:min-h-[21rem]" stagger={0.14}>
+        <Stagger className="relative mt-16 lg:min-h-84" stagger={0.14}>
           <Image
-            src="/assets/icons/decor-journey-connectors.svg"
+            src={ICONS.journeyConnectors}
             alt=""
             width={829}
             height={334}
@@ -223,7 +236,7 @@ export async function AchievementsSection() {
             <div className="mt-12 flex flex-wrap items-center gap-x-6 font-display text-[clamp(5rem,11vw,9rem)] leading-none text-accent">
               <span>20</span>
               <Image
-                src="/assets/icons/decor-dot-grid-3x3.svg"
+                src={ICONS.dotGrid}
                 alt=""
                 width={56}
                 height={45}
@@ -291,38 +304,109 @@ export async function TeamSection() {
             </p>
           </Reveal>
         </div>
-        <Stagger className="mt-12 grid gap-5 lg:grid-cols-12" stagger={0.12}>
-          {teamMembers.map((member, index) => (
-            <StaggerItem
-              key={member.id}
-              className={index === 0 || index === 3 ? "lg:col-span-7" : "lg:col-span-5"}
-            >
-              <article className="interactive-shine group relative min-h-[28rem] overflow-hidden rounded-[2rem] border border-ink/10 bg-background shadow-[0_24px_70px_rgba(6,23,21,0.18)] sm:min-h-[32rem]">
-                <Image
-                  src={member.image}
-                  alt=""
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="object-cover transition-[transform,filter] duration-700 ease-out group-hover:scale-[1.06] group-hover:saturate-[1.12]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/15 to-transparent transition-opacity duration-500 group-hover:opacity-80" />
-                <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(198,255,61,0.16),transparent_38%)] opacity-70 transition-opacity duration-500 group-hover:opacity-20" />
-                <span className="absolute left-6 top-6 grid size-12 place-items-center rounded-full border border-accent/70 bg-background/65 font-display text-sm text-accent backdrop-blur-md">
-                  0{index + 1}
-                </span>
-                <span className="absolute right-6 top-6 size-2.5 rounded-full bg-accent shadow-[0_0_24px_rgba(198,255,61,0.9)]" />
-                <div className="absolute inset-x-0 bottom-0 p-7 sm:p-8">
-                  <p className="font-sans text-xs font-semibold uppercase tracking-[0.24em] text-accent">
-                    {t(`members.${member.id}.role`)}
-                  </p>
-                  <h3 className="mt-2 font-display text-3xl text-foreground sm:text-4xl">
-                    {t(`members.${member.id}.name`)}
-                  </h3>
-                  <div className="mt-5 h-px w-12 bg-accent transition-all duration-500 group-hover:w-full" />
-                </div>
-              </article>
-            </StaggerItem>
-          ))}
+        <Stagger className="mt-16 grid gap-8 md:gap-10 lg:gap-12 lg:grid-cols-2" stagger={0.1}>
+          {[...teamMembers]
+            .sort((a, b) => a.displayOrder - b.displayOrder)
+            .map((member, index) => {
+              const isBig = index % 2 === 0;
+              return (
+                <StaggerItem key={member.id}>
+                  <article
+                    className={`group relative overflow-hidden rounded-[2.25rem] border border-ink/10 bg-background shadow-[0_24px_70px_rgba(6,23,21,0.14)] transition-all duration-500 hover:shadow-[0_32px_96px_rgba(6,23,21,0.24)] hover:-translate-y-2 ${isBig ? "border-accent/50" : ""} min-h-[600px] sm:min-h-[680px] lg:min-h-[720px] flex flex-col`}
+                  >
+                    <div
+                      className={`relative overflow-hidden ${isBig ? "lg:h-[420px] md:lg:h-[480px]" : "lg:h-[340px] md:lg:h-[400px]"}`}
+                    >
+                      <Image
+                        src={member.image}
+                        alt={member.name}
+                        width={900}
+                        height={900}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        priority={index === 0}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/25 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                      <div
+                        className="absolute inset-0 bg-[linear-gradient(135deg,rgba(198,255,61,0.16),transparent_45%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                      />
+                      <span className="absolute left-6 top-6 grid size-11 place-items-center rounded-full border border-accent/80 bg-background/75 font-display text-xs font-semibold text-accent shadow-sm backdrop-blur">
+                        0{index + 1}
+                      </span>
+                      {isBig && (
+                        <span className="absolute right-6 top-6 size-3 rounded-full bg-accent shadow-[0_0_24px_rgba(198,255,61,0.9)]" />
+                      )}
+                    </div>
+                    <div className="mt-6 px-4 lg:px-6 flex-1 flex flex-col">
+                      <p className="font-sans text-xs font-semibold uppercase tracking-[0.24em] text-accent">
+                        {member.designation}
+                      </p>
+                      <h3 className={`mt-2 font-display text-foreground ${isBig ? "text-3xl sm:text-4xl" : "text-2xl sm:text-3xl"}`}>
+                        {member.name}
+                      </h3>
+                      <div className="mt-4 flex h-1 items-center gap-2">
+                        <div className={`h-px flex-1 ${isBig ? "bg-accent" : "bg-accent/40"}`} />
+                        <span className={`size-1.5 rounded-full ${isBig ? "bg-accent" : "bg-accent/60"}`} />
+                        <div className={`h-px flex-1 ${isBig ? "bg-accent" : "bg-accent/40"}`} />
+                      </div>
+                      <div className="mt-auto mt-6 flex flex-wrap gap-3 opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+                        {member.socialLinks.linkedin && (
+                          <Link
+                            href={member.socialLinks.linkedin}
+                            className="size-10 rounded-full border border-ink/10 bg-background flex items-center justify-center text-ink hover:bg-accent hover:text-background transition-colors"
+                            aria-label={`LinkedIn of ${member.name}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            in
+                          </Link>
+                        )}
+                        {member.socialLinks.github && (
+                          <Link
+                            href={member.socialLinks.github}
+                            className="size-10 rounded-full border border-ink/10 bg-background flex items-center justify-center text-ink hover:bg-accent hover:text-background transition-colors"
+                            aria-label={`GitHub of ${member.name}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C-4.42 4.99-0.48 3.392.98 3.176c.84-.497 1.23.16 1.23.16 1.195.339 1.92.664 2.273.868.65-.556 1.35-.944 2.106-.72.7-.125 1.485-.176 2.29-.176 1.275.018 2.43.885 2.43 1.995 0 1.214.682 2.266 1.78 2.842 2.19 1.544 5.825 1.46 5.825 1.46 1.066 1.323 1.842 1.48 2.16.772.12-.635.5-1.064.613-1.31-2.57-.32-5.28-1.29-5.28-1.29-.44-1.118-1.07-1.412-1.63-1.73-.12-.043-.26-.21-.44-.52.13-.255.2-.513.33-.77.02-.15.08-.318.12-.52-.18-.54-.43-.92-.73-1.13-2.73-.39-5.6-1.37-5.6-1.37-1.55-.31-2.16-1.47-2.16-1.47-1.42-.97-.44-2.44.1-2.58.48-.54 1.02-.81 1.66-.97 0 1.36-.56 2.12-1.28 2.72-1.24-.05-.56-.67-.98-1.22-.98-.42 0-.78.22-1.05.61-.12.16-.2.31-.27.47-.13.1-.26.16-.42.18-.5.15-.92.39-1.44.58-.12.04-.25.07-.38.11-.26-.02-.52-.14-.78-.29-.26-.02-.52-.14-.78-.29-.58-.11-.96-.27-1.28-.42-.12-.04-.25-.07-.38-.11-.31-.02-.63-.04-.94-.06-.31-.02-.63-.04-.94-.06-.46-.01-.92-.02-1.38-.04-.12-.01-.24-.02-.36-.03-.61-.03-1.22-.06-1.84-.06-.61 0-1.22.03-1.84.06-.12.01-.24.02-.36.03-.46.01-.92.02-1.38.04-.31.02-.63.04-.94.06-.31.02-.63.04-.94.06-.46.01-.92.02-1.38.04-.12.01-.24.02-.36.03-.61-.03-1.22-.06-1.84-.06-.61 0-1.22.03-1.84.06-.12.01-.24.02-.36.03-.46.01-.92.02-1.38.04-.31.02-.63.04-.94.06z" />
+                            </svg>
+                          </Link>
+                        )}
+                        {member.socialLinks.twitter && (
+                          <Link
+                            href={member.socialLinks.twitter}
+                            className="size-10 rounded-full border border-ink/10 bg-background flex items-center justify-center text-ink hover:bg-accent hover:text-background transition-colors"
+                            aria-label={`Twitter/X of ${member.name}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                          </Link>
+                        )}
+                        {member.socialLinks.website && (
+                          <Link
+                            href={member.socialLinks.website}
+                            className="size-10 rounded-full border border-ink/10 bg-background flex items-center justify-center text-ink hover:bg-accent hover:text-background transition-colors"
+                            aria-label={`Website of ${member.name}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a2.829 2.829 0 1 0-4-4l-7 7 2 2" />
+                              <circle cx="12" cy="10" r="2" />
+                            </svg>
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                </StaggerItem>
+              );
+            })}
         </Stagger>
       </Container>
     </section>
@@ -348,7 +432,7 @@ export async function CtaSection() {
   return (
     <section className="relative overflow-hidden py-section-sm sm:py-section">
       <Container>
-        <div className="relative min-h-[32rem] overflow-hidden rounded-card border border-border bg-surface px-7 py-12 sm:px-12 lg:flex lg:items-center lg:px-20">
+        <div className="relative min-h-128 overflow-hidden rounded-card border border-border bg-surface px-7 py-12 sm:px-12 lg:flex lg:items-center lg:px-20">
           <MotionGraphic className="-left-40 -top-40 opacity-40" />
           <Reveal className="relative z-10 max-w-xl" direction="right">
             <h2 className="font-display text-[clamp(2.75rem,8vw,4rem)] leading-tight text-foreground">
@@ -375,7 +459,7 @@ export async function CtaSection() {
             duration={6.5}
           >
             <Image
-              src="/assets/illustrations/mascot-pose-cta-d3ef0b71.webp"
+              src={ILLUSTRATIONS.cta}
               alt=""
               width={420}
               height={630}
@@ -391,6 +475,7 @@ export async function CtaSection() {
 
 export async function FounderSection() {
   const t = await getTranslations("Common.founder");
+  const founder = leadership.find((person) => person.featured) ?? leadership[0];
   const principles = ["clarity", "craft", "momentum"] as const;
 
   return (
@@ -402,7 +487,7 @@ export async function FounderSection() {
             <MotionGraphic compact className="-bottom-16 -right-16 opacity-60" />
             <div className="interactive-shine group relative aspect-[4/5] overflow-hidden rounded-[2.5rem] border border-accent/35 bg-surface shadow-[0_35px_100px_rgba(0,0,0,0.35)]">
               <Image
-                src="/assets/people/team-alex-rivera.webp"
+                src={founder?.image ?? ""}
                 alt={t("imageAlt")}
                 fill
                 sizes="(max-width: 1024px) 90vw, 36vw"
@@ -412,10 +497,19 @@ export async function FounderSection() {
               <span className="absolute left-6 top-6 rounded-pill border border-accent/50 bg-background/65 px-4 py-2 font-sans text-xs uppercase tracking-[0.22em] text-accent backdrop-blur-md">
                 {t("label")}
               </span>
-              <div className="absolute inset-x-0 bottom-0 p-7 sm:p-9">
-                <p className="font-display text-3xl text-foreground">{t("name")}</p>
-                <p className="mt-2 font-sans text-sm text-accent">{t("role")}</p>
-              </div>
+                <div className="absolute inset-x-0 bottom-0 p-7 sm:p-9">
+                  {founder ? (
+                    <>
+                      <p className="font-display text-3xl text-foreground">{founder.name}</p>
+                      <p className="mt-2 font-sans text-sm text-accent">{founder.designation}</p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="font-display text-3xl text-foreground">{t("name")}</p>
+                      <p className="mt-2 font-sans text-sm text-accent">{t("role")}</p>
+                    </>
+                  )}
+                </div>
             </div>
           </Reveal>
 
@@ -487,18 +581,19 @@ export async function SiteFooter() {
                   height={48}
                   className="size-12"
                 />
-                <span className="font-display text-3xl font-bold text-accent">KinTech</span>
+                <span className="font-display text-3xl font-bold text-accent">
+                  "KinTech"
+                </span>
               </span>
             </Link>
             <p className="mt-6 max-w-2xl font-sans text-sm leading-6 text-muted">
-              {t("description")}
+                {t("description")}
             </p>
             <address className="mt-6 flex flex-wrap gap-x-8 gap-y-3 font-sans text-sm not-italic text-foreground">
-              <a href="mailto:hello@kintech.agency" className="hover:text-accent">
-                hello@kintech.agency
-              </a>
-              <span>{t("availability")}</span>
-              <span>{t("location")}</span>
+                <a href="mailto:hello@kintech.agency" className="hover:text-accent">
+                  hello@kintech.agency
+                </a>
+                <span>{t("location")}</span>
             </address>
           </StaggerItem>
 
