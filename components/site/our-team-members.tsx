@@ -10,7 +10,7 @@ import { Link } from "@/i18n/navigation";
 
 export function OurTeamMembers() {
   const reduceMotion = useReducedMotion();
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState<number | null>(null);
 
   const members = teamMembers;
   const jobTitles = members.map((m) => m.designation);
@@ -79,13 +79,13 @@ export function OurTeamMembers() {
                 }}
                 whileHover={{ y: -6 }}
                 className="group relative"
+                onMouseEnter={() => setActive(index)}
+                onMouseLeave={() => setActive(null)}
+                onTouchStart={() => setActive(index)}
               >
                 <div className="flex items-center gap-4 lg:gap-8">
                   <m.div
                     className="relative shrink-0 cursor-pointer"
-                    onMouseEnter={() => setActive(index)}
-                    onMouseLeave={() => setActive(0)}
-                    onTouchStart={() => setActive(index)}
                     whileHover={{
                       scale: 1.05,
                       rotate: reduceMotion ? 0 : -3,
